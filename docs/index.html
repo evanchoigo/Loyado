@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Loyado | Local Web App Manager for macOS</title>
+    <meta
+      name="description"
+      content="Loyado is a native macOS manager for local Node.js web apps with automatic *.localhost routing, port-free access, live logs, and built-in MCP Server for AI coding agents."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header" id="siteHeader">
+      <div class="container nav-bar">
+        <a href="#top" class="brand" aria-label="Loyado Home">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="2.5" y="4" width="13" height="3.4" rx="1.7" fill="currentColor" />
+            <circle cx="19.5" cy="5.7" r="2.2" fill="#10b981" />
+            <rect x="5.5" y="10.3" width="15.5" height="3.4" rx="1.7" fill="currentColor" opacity="0.72" />
+            <rect x="3.5" y="16.6" width="16.5" height="3.4" rx="1.7" fill="currentColor" opacity="0.46" />
+          </svg>
+          <span>Loyado</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary navigation">
+          <a href="#routing" data-i18n="nav.routing">Routing</a>
+          <a href="#capabilities" data-i18n="nav.capabilities">Capabilities</a>
+          <a href="#agents" data-i18n="nav.agents">AI Agents</a>
+          <a href="#install" data-i18n="nav.install">Install</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="lang-switch" role="group" aria-label="Language">
+            <button type="button" data-lang="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+          </div>
+          <a
+            class="nav-github"
+            href="https://github.com/evanchoigo/Loyado"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 1.5C6.2 1.5 1.5 6.2 1.5 12c0 4.64 3.01 8.58 7.18 9.97.53.1.72-.23.72-.51 0-.25-.01-1.08-.01-1.96-2.92.63-3.54-1.24-3.54-1.24-.48-1.21-1.16-1.53-1.16-1.53-.95-.65.07-.64.07-.64 1.05.07 1.6 1.08 1.6 1.08.93 1.6 2.45 1.14 3.05.87.09-.68.36-1.14.66-1.4-2.33-.26-4.78-1.17-4.78-5.19 0-1.15.41-2.08 1.08-2.82-.11-.27-.47-1.34.1-2.78 0 0 .88-.28 2.89 1.08a10.02 10.02 0 0 1 5.26 0c2-1.36 2.88-1.08 2.88-1.08.58 1.44.22 2.51.11 2.78.67.74 1.08 1.67 1.08 2.82 0 4.03-2.46 4.92-4.8 5.18.38.32.71.96.71 1.94 0 1.4-.01 2.53-.01 2.88 0 .28.19.61.73.51A10.51 10.51 0 0 0 22.5 12C22.5 6.2 17.8 1.5 12 1.5Z"
+              />
+            </svg>
+            <span>GitHub</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Centered monumental hero + wide interactive stage -->
+      <section class="hero">
+        <div class="container">
+          <div class="hero-copy">
+            <h1 data-i18n="hero.title">A quiet home for your local web apps.</h1>
+            <p class="hero-sub" data-i18n="hero.subtitle">
+              Manage every local Node.js project in one macOS app and open them at clean *.localhost names without editing hosts or tracking ports.
+            </p>
+            <div class="hero-cta-wrap">
+              <a
+                class="btn-primary"
+                href="https://github.com/evanchoigo/Loyado/releases/latest"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="hero.cta"
+              >
+                Get Loyado for macOS
+              </a>
+            </div>
+          </div>
+
+          <div class="stage-wrap">
+            <div class="stage-toolbar">
+              <div class="segmented" role="tablist" aria-label="Preview views">
+                <button type="button" role="tab" data-view="demo" aria-selected="true" data-i18n="stage.tabDemo">
+                  Interactive Demo
+                </button>
+                <button type="button" role="tab" data-view="light" aria-selected="false" data-i18n="stage.tabLight">
+                  Light Mode
+                </button>
+                <button type="button" role="tab" data-view="dark" aria-selected="false" data-i18n="stage.tabDark">
+                  Dark Mode
+                </button>
+                <button type="button" role="tab" data-view="tray" aria-selected="false" data-i18n="stage.tabTray">
+                  Menu Bar
+                </button>
+                <button type="button" role="tab" data-view="agent" aria-selected="false" data-i18n="stage.tabAgent">
+                  AI Agents
+                </button>
+              </div>
+            </div>
+
+            <div class="stage-frame" id="stageFrame">
+              <img
+                id="stageImage"
+                src="./media/loyado-demo.gif"
+                alt="Loyado local web app manager preview"
+              />
+            </div>
+            <p class="stage-caption" id="stageCaption" data-i18n="stage.captionDemo">
+              Switch projects, launch services with streaming ANSI logs, and connect AI coding agents in one click.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 1: Name-based routing interactive demo -->
+      <section class="section" id="routing">
+        <div class="container">
+          <div class="section-head">
+            <h2 data-i18n="routing.title">Remember app names, never port numbers.</h2>
+            <p data-i18n="routing.desc">
+              Loyado combines Localhost and Yado (宿, Japanese for host). Every project gets its own clean .localhost domain while ports stay managed behind the scenes.
+            </p>
+          </div>
+
+          <div class="route-grid">
+            <div class="route-interactive">
+              <label for="slugInput" class="route-input-label" data-i18n="routing.tryLabel">
+                Try naming a local app
+              </label>
+              <div class="route-input-row">
+                <span class="route-input-prefix mono">http://</span>
+                <input
+                  id="slugInput"
+                  type="text"
+                  value="billing"
+                  maxlength="32"
+                  spellcheck="false"
+                  autocomplete="off"
+                />
+                <span class="route-input-suffix mono">.localhost</span>
+              </div>
+
+              <div class="route-mappings">
+                <div class="route-row">
+                  <span class="route-old mono">http://localhost:5173</span>
+                  <span class="route-arrow">→</span>
+                  <span class="route-new mono" id="liveRouteUrl">http://billing.localhost</span>
+                </div>
+                <div class="route-row">
+                  <span class="route-old mono">http://localhost:3000</span>
+                  <span class="route-arrow">→</span>
+                  <span class="route-new mono">http://docs.localhost</span>
+                </div>
+                <div class="route-row">
+                  <span class="route-old mono">http://localhost:4000</span>
+                  <span class="route-arrow">→</span>
+                  <span class="route-new mono">http://api.localhost</span>
+                </div>
+              </div>
+            </div>
+
+            <ul class="route-points">
+              <li>
+                <h3 data-i18n="routing.p1Title">Zero /etc/hosts editing</h3>
+                <p data-i18n="routing.p1Desc">
+                  Uses RFC 6761 native *.localhost resolution across Chrome, Safari, Firefox, and Arc with full SPA and WebSocket HMR compatibility.
+                </p>
+              </li>
+              <li>
+                <h3 data-i18n="routing.p2Title">Optional port-free access</h3>
+                <p data-i18n="routing.p2Desc">
+                  Enable one-click macOS pf port 80 forwarding once so Loyado runs unprivileged while serving every app without port suffixes.
+                </p>
+              </li>
+              <li>
+                <h3 data-i18n="routing.p3Title">Automatic port discovery</h3>
+                <p data-i18n="routing.p3Desc">
+                  Allocates free ports, passes framework flags automatically, and tracks the real listening port even when a project overrides it.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 2: Core capabilities ledger -->
+      <section class="section" id="capabilities">
+        <div class="container">
+          <div class="section-head">
+            <h2 data-i18n="cap.title">Built for fast, calm daily development.</h2>
+            <p data-i18n="cap.desc">
+              Lightweight Rust runtime with everything required to keep local projects organized and predictable.
+            </p>
+          </div>
+
+          <div class="ledger-grid">
+            <article class="ledger-item">
+              <h3 data-i18n="cap.c1Title">Unified process lifecycle</h3>
+              <p data-i18n="cap.c1Desc">
+                Start, stop, and restart Node.js projects from one place. Stopping or quitting cleans up entire Unix process groups with no orphaned servers left behind.
+              </p>
+            </article>
+            <article class="ledger-item">
+              <h3 data-i18n="cap.c2Title">Instant Node.js project detection</h3>
+              <p data-i18n="cap.c2Desc">
+                Reads package.json scripts, frameworks, and lockfiles for pnpm, bun, yarn, and npm while inheriting your login shell and nvm versions.
+              </p>
+            </article>
+            <article class="ledger-item">
+              <h3 data-i18n="cap.c3Title">Real-time logs and quick actions</h3>
+              <p data-i18n="cap.c3Desc">
+                Inspect searchable ANSI-colored terminal logs per app and jump directly to your browser, code editor, terminal, or Finder.
+              </p>
+            </article>
+            <article class="ledger-item">
+              <h3 data-i18n="cap.c4Title">Built-in multi-language support</h3>
+              <p data-i18n="cap.c4Desc">
+                Ships with 8 languages including English, Simplified and Traditional Chinese, Japanese, Korean, Spanish, French, and German.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3: AI Agent integration -->
+      <section class="section" id="agents">
+        <div class="container">
+          <div class="section-head">
+            <h2 data-i18n="agents.title">Zero-config control from your AI Agent.</h2>
+            <p data-i18n="agents.desc">
+              Loyado embeds a native stdio MCP Server, JSON CLI, and Agent Skill inside its single binary so agents can register, launch, and debug apps automatically.
+            </p>
+          </div>
+
+          <div class="agent-grid">
+            <div class="agent-panel">
+              <div class="segmented" role="tablist" aria-label="Agent configuration">
+                <button type="button" role="tab" data-agent="mcp" aria-selected="true">
+                  MCP Server
+                </button>
+                <button type="button" role="tab" data-agent="cli" aria-selected="false">
+                  CLI
+                </button>
+                <button type="button" role="tab" data-agent="prompts" aria-selected="false" data-i18n="agents.tabPrompts">
+                  Example Prompts
+                </button>
+              </div>
+
+              <div class="code-block" id="agentCodeBox">
+                <div class="code-head">
+                  <span id="agentCodeTitle">mcp_config.json</span>
+                  <button type="button" class="copy-btn" id="copyAgentCode" data-i18n="common.copy">
+                    Copy
+                  </button>
+                </div>
+                <pre><code id="agentCodeContent"></code></pre>
+              </div>
+
+              <ul class="prompt-examples" id="agentPromptList" hidden>
+                <li data-i18n="agents.prompt1">"Add this project to Loyado and start it."</li>
+                <li data-i18n="agents.prompt2">"Host this app at admin.localhost in Loyado."</li>
+                <li data-i18n="agents.prompt3">"Check the recent error logs for api in Loyado."</li>
+              </ul>
+            </div>
+
+            <div class="agent-shot">
+              <img
+                src="./media/agent-integration.png"
+                alt="Loyado one-click AI Agent integration panel"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 4: Install & Open Source -->
+      <section class="section" id="install">
+        <div class="container">
+          <div class="section-head">
+            <h2 data-i18n="install.title">Build and run in two minutes.</h2>
+            <p data-i18n="install.desc">
+              Open source under the MIT License. Requires macOS, Node.js 20+, pnpm, and the Rust toolchain.
+            </p>
+          </div>
+
+          <div class="install-grid">
+            <div>
+              <ol class="install-steps">
+                <li data-i18n="install.s1">Clone the repository and install frontend dependencies with pnpm.</li>
+                <li data-i18n="install.s2">Build the native macOS bundle and drag Loyado.app into Applications.</li>
+                <li data-i18n="install.s3">Optionally enable port 80 forwarding and one-click AI Agent setup in Preferences.</li>
+              </ol>
+
+              <div class="install-cta">
+                <a
+                  class="btn-primary"
+                  href="https://github.com/evanchoigo/Loyado"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-i18n="install.cta"
+                >
+                  Explore on GitHub
+                </a>
+              </div>
+            </div>
+
+            <div class="code-block">
+              <div class="code-head">
+                <span>Terminal</span>
+                <button type="button" class="copy-btn" id="copyInstallCode" data-i18n="common.copy">
+                  Copy
+                </button>
+              </div>
+              <pre><code id="installCodeContent">git clone https://github.com/evanchoigo/Loyado.git
+cd Loyado
+pnpm install
+pnpm tauri build --bundles app
+open src-tauri/target/release/bundle/macos/Loyado.app</code></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span data-i18n="footer.copy">Loyado. Open source under the MIT License.</span>
+        <div class="footer-links">
+          <a href="https://github.com/evanchoigo/Loyado" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://github.com/evanchoigo/Loyado/blob/main/README.md" target="_blank" rel="noopener noreferrer">README</a>
+          <a href="https://github.com/evanchoigo/Loyado/blob/main/README.zh-CN.md" target="_blank" rel="noopener noreferrer">中文文档</a>
+          <a href="https://github.com/evanchoigo/Loyado/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">MIT License</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
