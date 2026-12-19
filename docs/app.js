@@ -392,7 +392,9 @@ function applyLanguage(lang) {
 
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
-    if (key) el.textContent = t(key);
+    if (!key) return;
+    const translated = COPY[currentLang][key] || COPY.en[key];
+    if (translated) el.textContent = translated;
   });
 
   renderStage();
