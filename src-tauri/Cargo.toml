@@ -1,6 +1,6 @@
 [package]
 name = "loyado"
-version = "0.1.0"
+version = "0.1.1"
 description = "Unified local Node.js web application manager with automatic *.localhost subdomain routing"
 authors = ["Loyado"]
 license = "MIT"
