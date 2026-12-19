@@ -74,11 +74,18 @@
                 href="https://github.com/evanchoigo/Loyado/releases/latest"
                 target="_blank"
                 rel="noopener noreferrer"
-                data-i18n="hero.cta"
               >
-                Get Loyado for macOS
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 3v12" />
+                  <path d="m7 10 5 5 5-5" />
+                  <path d="M5 20h14" />
+                </svg>
+                <span data-i18n="hero.cta">Download for macOS</span>
               </a>
             </div>
+            <p class="hero-meta" data-i18n="hero.meta">
+              Universal macOS (.dmg) · Apple Silicon &amp; Intel · MIT Open Source
+            </p>
           </div>
 
           <div class="stage-wrap">
@@ -340,45 +347,67 @@
       <section class="section" id="install">
         <div class="container">
           <div class="section-head">
-            <h2 data-i18n="install.title">Build and run in two minutes.</h2>
+            <h2 data-i18n="install.title">Download and run in seconds.</h2>
             <p data-i18n="install.desc">
-              Open source under the MIT License. Requires macOS, Node.js 20+, pnpm, and the Rust toolchain.
+              Grab the Universal macOS (.dmg) installer for Apple Silicon and Intel from GitHub Releases, or build from source under the MIT License.
             </p>
           </div>
 
           <div class="install-grid">
             <div>
               <ol class="install-steps">
-                <li data-i18n="install.s1">Clone the repository and install frontend dependencies with pnpm.</li>
-                <li data-i18n="install.s2">Build the native macOS bundle and drag Loyado.app into Applications.</li>
-                <li data-i18n="install.s3">Optionally enable port 80 forwarding and one-click AI Agent setup in Preferences.</li>
+                <li data-i18n="install.s1">Download the latest Universal .dmg installer from GitHub Releases and drag Loyado.app into Applications.</li>
+                <li data-i18n="install.s2">If macOS Gatekeeper warns on first launch (unsigned open-source build), run the one-line xattr command once.</li>
+                <li data-i18n="install.s3">Launch Loyado and optionally enable port 80 forwarding and one-click AI Agent setup in Preferences.</li>
               </ol>
 
               <div class="install-cta">
                 <a
                   class="btn-primary"
+                  href="https://github.com/evanchoigo/Loyado/releases/latest"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 3v12" />
+                    <path d="m7 10 5 5 5-5" />
+                    <path d="M5 20h14" />
+                  </svg>
+                  <span data-i18n="install.cta">Download Latest Release</span>
+                </a>
+                <a
+                  class="btn-secondary"
                   href="https://github.com/evanchoigo/Loyado"
                   target="_blank"
                   rel="noopener noreferrer"
-                  data-i18n="install.cta"
+                  data-i18n="install.ctaSource"
                 >
-                  Explore on GitHub
+                  View Source
                 </a>
               </div>
             </div>
 
-            <div class="code-block">
-              <div class="code-head">
-                <span>Terminal</span>
-                <button type="button" class="copy-btn" id="copyInstallCode" data-i18n="common.copy">
-                  Copy
+            <div class="install-panel">
+              <div class="segmented" role="tablist" aria-label="Installation method">
+                <button type="button" role="tab" data-install="dmg" aria-selected="true" data-i18n="install.tabDmg">
+                  DMG Installer
+                </button>
+                <button type="button" role="tab" data-install="source" aria-selected="false" data-i18n="install.tabSource">
+                  Build from Source
                 </button>
               </div>
-              <pre><code id="installCodeContent">git clone https://github.com/evanchoigo/Loyado.git
-cd Loyado
-pnpm install
-pnpm tauri build --bundles app
-open src-tauri/target/release/bundle/macos/Loyado.app</code></pre>
+
+              <div class="code-block">
+                <div class="code-head">
+                  <span id="installCodeTitle">Terminal (First Launch)</span>
+                  <button type="button" class="copy-btn" id="copyInstallCode" data-i18n="common.copy">
+                    Copy
+                  </button>
+                </div>
+                <pre><code id="installCodeContent"># Clear macOS quarantine flag for unsigned open-source builds
+xattr -cr /Applications/Loyado.app
+open /Applications/Loyado.app</code></pre>
+              </div>
             </div>
           </div>
         </div>
@@ -389,6 +418,7 @@ open src-tauri/target/release/bundle/macos/Loyado.app</code></pre>
       <div class="container footer-inner">
         <span data-i18n="footer.copy">Loyado. Open source under the MIT License.</span>
         <div class="footer-links">
+          <a href="https://github.com/evanchoigo/Loyado/releases" target="_blank" rel="noopener noreferrer">Releases</a>
           <a href="https://github.com/evanchoigo/Loyado" target="_blank" rel="noopener noreferrer">GitHub</a>
           <a href="https://github.com/evanchoigo/Loyado/blob/main/README.md" target="_blank" rel="noopener noreferrer">README</a>
           <a href="https://github.com/evanchoigo/Loyado/blob/main/README.zh-CN.md" target="_blank" rel="noopener noreferrer">中文文档</a>

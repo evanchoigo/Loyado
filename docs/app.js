@@ -7,7 +7,8 @@ const COPY = {
     "hero.title": "A quiet home for your local web apps.",
     "hero.subtitle":
       "Manage every local Node.js project in one macOS app and open them at clean *.localhost names without editing hosts or tracking ports.",
-    "hero.cta": "Get Loyado for macOS",
+    "hero.cta": "Download for macOS",
+    "hero.meta": "Universal macOS (.dmg) · Apple Silicon & Intel · MIT Open Source",
     "stage.tabDemo": "Interactive Demo",
     "stage.tabLight": "Light Mode",
     "stage.tabDark": "Dark Mode",
@@ -70,14 +71,17 @@ const COPY = {
     "agents.prompt1": "\"Add this project to Loyado and start it.\"",
     "agents.prompt2": "\"Host this app at admin.localhost in Loyado.\"",
     "agents.prompt3": "\"Check the recent error logs for api in Loyado.\"",
-    "install.title": "Build and run in two minutes.",
+    "install.title": "Download and run in seconds.",
     "install.desc":
-      "Open source under the MIT License. Requires macOS, Node.js 20+, pnpm, and the Rust toolchain.",
-    "install.s1": "Clone the repository and install frontend dependencies with pnpm.",
-    "install.s2": "Build the native macOS bundle and drag Loyado.app into Applications.",
+      "Grab the Universal macOS (.dmg) installer for Apple Silicon and Intel from GitHub Releases, or build from source under the MIT License.",
+    "install.s1": "Download the latest Universal .dmg installer from GitHub Releases and drag Loyado.app into Applications.",
+    "install.s2": "If macOS Gatekeeper warns on first launch (unsigned open-source build), run the one-line xattr command once.",
     "install.s3":
-      "Optionally enable port 80 forwarding and one-click AI Agent setup in Preferences.",
-    "install.cta": "Explore on GitHub",
+      "Launch Loyado and optionally enable port 80 forwarding and one-click AI Agent setup in Preferences.",
+    "install.cta": "Download Latest Release",
+    "install.ctaSource": "View Source",
+    "install.tabDmg": "DMG Installer",
+    "install.tabSource": "Build from Source",
     "common.copy": "Copy",
     "common.copied": "Copied",
     "footer.copy": "Loyado. Open source under the MIT License.",
@@ -90,7 +94,8 @@ const COPY = {
     "hero.title": "本地 Web 应用安静停靠的小宿。",
     "hero.subtitle":
       "在 macOS 上集中管理所有本地 Node.js 项目，通过简洁的 *.localhost 域名直接访问，告别修改 hosts 与记忆端口号。",
-    "hero.cta": "获取 macOS 版 Loyado",
+    "hero.cta": "下载 macOS 安装包",
+    "hero.meta": "Universal macOS (.dmg) · 支持 Apple Silicon 与 Intel · MIT 开源",
     "stage.tabDemo": "交互演示",
     "stage.tabLight": "浅色工作台",
     "stage.tabDark": "深色外观",
@@ -153,13 +158,16 @@ const COPY = {
     "agents.prompt1": "「把这个项目添加到 Loyado 并启动。」",
     "agents.prompt2": "「把当前项目以 admin.localhost 托管到 Loyado。」",
     "agents.prompt3": "「查看 Loyado 里 api 应用最近的报错日志。」",
-    "install.title": "两分钟从源码构建运行。",
+    "install.title": "即下即用，或从源码构建。",
     "install.desc":
-      "基于 MIT 协议开源。需要 macOS、Node.js 20+、pnpm 与 Rust 工具链。",
-    "install.s1": "克隆仓库并使用 pnpm 安装前端依赖。",
-    "install.s2": "打包原生 macOS 应用并将 Loyado.app 拖入「应用程序」文件夹。",
-    "install.s3": "按需在「偏好设置」中一键开启 80 端口免端口路由与 AI Agent 联动。",
-    "install.cta": "前往 GitHub 查看源码",
+      "前往 GitHub Releases 直接下载支持 Apple Silicon 与 Intel 的通用 .dmg 安装包，也可基于 MIT 协议从源码自行构建。",
+    "install.s1": "前往 GitHub Releases 下载最新版 Universal .dmg 安装包，并将 Loyado.app 拖入「应用程序」文件夹。",
+    "install.s2": "首次打开若 macOS 提示无法验证开发者（未签名开源构建），在终端执行一次右侧的 xattr 命令即可。",
+    "install.s3": "启动 Loyado，按需在「偏好设置」中一键开启 80 端口免端口路由与 AI Agent 联动。",
+    "install.cta": "前往 Releases 下载",
+    "install.ctaSource": "查看源码",
+    "install.tabDmg": "DMG 安装包",
+    "install.tabSource": "从源码构建",
     "common.copy": "复制",
     "common.copied": "已复制",
     "footer.copy": "Loyado · 基于 MIT 协议开源。",
@@ -189,9 +197,28 @@ const AGENT_SNIPPETS = {
   },
 };
 
+const INSTALL_SNIPPETS = {
+  dmg: {
+    titleEn: "Terminal (First Launch)",
+    titleZh: "终端（首次打开放行）",
+    code: `# Clear macOS quarantine flag for unsigned open-source builds
+xattr -cr /Applications/Loyado.app
+open /Applications/Loyado.app`,
+  },
+  source: {
+    titleEn: "Terminal (Build from Source)",
+    titleZh: "终端（从源码构建）",
+    code: `git clone https://github.com/evanchoigo/Loyado.git
+cd Loyado
+pnpm install
+pnpm tauri build --bundles dmg`,
+  },
+};
+
 let currentLang = navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en";
 let currentView = "demo";
 let currentAgentTab = "mcp";
+let currentInstallTab = "dmg";
 let demoStep = 0;
 let demoUserPaused = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || false;
 let demoHovered = false;
@@ -216,6 +243,7 @@ const agentCodeContent = document.getElementById("agentCodeContent");
 const agentPromptList = document.getElementById("agentPromptList");
 const copyAgentBtn = document.getElementById("copyAgentCode");
 const copyInstallBtn = document.getElementById("copyInstallCode");
+const installCodeTitle = document.getElementById("installCodeTitle");
 const installCodeContent = document.getElementById("installCodeContent");
 const siteHeader = document.getElementById("siteHeader");
 
@@ -334,6 +362,19 @@ function renderAgentTab() {
   }
 }
 
+function renderInstallTab() {
+  document.querySelectorAll("[data-install]").forEach((btn) => {
+    btn.setAttribute(
+      "aria-selected",
+      String(btn.getAttribute("data-install") === currentInstallTab)
+    );
+  });
+  const snip = INSTALL_SNIPPETS[currentInstallTab] || INSTALL_SNIPPETS.dmg;
+  installCodeTitle.textContent =
+    currentLang === "zh" ? snip.titleZh : snip.titleEn;
+  installCodeContent.textContent = snip.code;
+}
+
 function applyLanguage(lang) {
   currentLang = lang === "zh" ? "zh" : "en";
   document.documentElement.lang = currentLang === "zh" ? "zh-CN" : "en";
@@ -355,6 +396,7 @@ function applyLanguage(lang) {
   });
 
   renderStage();
+  renderInstallTab();
 }
 
 function normalizeSlug(raw) {
@@ -411,6 +453,13 @@ document.querySelectorAll("[data-agent]").forEach((btn) => {
   btn.addEventListener("click", () => {
     currentAgentTab = btn.getAttribute("data-agent");
     renderAgentTab();
+  });
+});
+
+document.querySelectorAll("[data-install]").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    currentInstallTab = btn.getAttribute("data-install");
+    renderInstallTab();
   });
 });
 

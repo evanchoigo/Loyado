@@ -231,6 +231,12 @@ html[lang="zh-CN"] .hero h1 {
   justify-content: center;
 }
 
+.hero-meta {
+  margin: 12px auto 0;
+  font-size: var(--text-sm);
+  color: var(--ink-muted);
+}
+
 .btn-primary {
   display: inline-flex;
   align-items: center;
@@ -251,6 +257,30 @@ html[lang="zh-CN"] .hero h1 {
 
 .btn-primary:hover {
   background-color: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 20px;
+  border-radius: 10px;
+  border: 1px solid var(--border-strong);
+  background-color: var(--surface);
+  color: var(--ink);
+  font-family: inherit;
+  font-size: var(--text-body);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms var(--ease-out), border-color 160ms var(--ease-out), transform 160ms var(--ease-out);
+}
+
+.btn-secondary:hover {
+  background-color: var(--bg-subtle);
+  border-color: var(--ink-muted);
   transform: translateY(-1px);
 }
 
@@ -705,6 +735,16 @@ html[lang="zh-CN"] .hero h1 {
 
 .install-cta {
   margin-top: 24px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.install-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
 /* Footer */
