@@ -15,6 +15,18 @@ const COPY = {
     "stage.tabAgent": "AI Agents",
     "stage.captionDemo":
       "Switch projects, launch services with streaming ANSI logs, and connect AI coding agents in one click.",
+    "stage.demoStep0":
+      "Inspect running local apps, clean *.localhost URLs, and live ANSI logs in one workspace.",
+    "stage.demoStep1":
+      "Select any stopped project to review its detected framework, script, and auto-port setting.",
+    "stage.demoStep2":
+      "Start services in one click with automatic port allocation and real-time log streaming.",
+    "stage.demoStep3":
+      "Install Loyado's MCP Server & Agent Skill into Antigravity, Cursor, Claude Code, and Codex in one click.",
+    "stage.demoStep4":
+      "Switch seamlessly to native macOS dark appearance for late-night development.",
+    "stage.play": "Play demo",
+    "stage.pause": "Pause demo",
     "stage.captionLight":
       "Clean daylight workspace with live Vite logs, quick actions, and instant port visibility.",
     "stage.captionDark":
@@ -86,6 +98,18 @@ const COPY = {
     "stage.tabAgent": "AI Agent 联动",
     "stage.captionDemo":
       "自由切换项目、一键启停并查看实时彩色日志，同时支持一键接入 AI Agent。",
+    "stage.demoStep0":
+      "在同一工作台查看运行中的本地应用、简洁的 *.localhost 域名与实时彩色日志。",
+    "stage.demoStep1":
+      "选中已停止的项目，查看自动识别的框架、启动命令与自动端口配置。",
+    "stage.demoStep2":
+      "一键启动服务，自动分配空闲端口并实时流式输出终端日志。",
+    "stage.demoStep3":
+      "一键为 Antigravity、Cursor、Claude Code 与 Codex 写入 MCP Server 和 Agent Skill。",
+    "stage.demoStep4":
+      "自动适配 macOS 原生深色外观，夜间开发同样清晰舒适。",
+    "stage.play": "播放演示",
+    "stage.pause": "暂停演示",
     "stage.captionLight":
       "清晰的浅色工作台，支持中文与 8 种主流语言，内置实时日志与快捷入口。",
     "stage.captionDark":
@@ -168,8 +192,20 @@ const AGENT_SNIPPETS = {
 let currentLang = navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en";
 let currentView = "demo";
 let currentAgentTab = "mcp";
+let demoStep = 0;
+let demoUserPaused = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches || false;
+let demoHovered = false;
+let demoTimer = null;
+
+const DEMO_DURATIONS = [2600, 2000, 2600, 2600, 2600];
 
 const stageFrame = document.getElementById("stageFrame");
+const demoSlidesWrap = document.getElementById("demoSlides");
+const demoSlideEls = Array.from(document.querySelectorAll(".demo-slide"));
+const demoControls = document.getElementById("demoControls");
+const demoPlayToggle = document.getElementById("demoPlayToggle");
+const demoDotEls = Array.from(document.querySelectorAll(".demo-dot"));
+const demoStepCounter = document.getElementById("demoStepCounter");
 const stageImage = document.getElementById("stageImage");
 const stageCaption = document.getElementById("stageCaption");
 const slugInput = document.getElementById("slugInput");
@@ -188,7 +224,6 @@ function t(key) {
 }
 
 function getStageAsset(view) {
-  if (view === "demo") return "./media/loyado-demo.gif";
   if (view === "light") {
     return currentLang === "zh"
       ? "./media/workbench-zh.png"
@@ -201,7 +236,7 @@ function getStageAsset(view) {
 
 function getStageCaptionKey(view) {
   const map = {
-    demo: "stage.captionDemo",
+    demo: `stage.demoStep${demoStep}`,
     light: "stage.captionLight",
     dark: "stage.captionDark",
     tray: "stage.captionTray",
@@ -210,10 +245,67 @@ function getStageCaptionKey(view) {
   return map[view] || "stage.captionDemo";
 }
 
+function clearDemoTimer() {
+  if (demoTimer !== null) {
+    clearTimeout(demoTimer);
+    demoTimer = null;
+  }
+}
+
+function scheduleDemoAdvance() {
+  clearDemoTimer();
+  if (currentView !== "demo" || demoUserPaused || demoHovered) return;
+  demoTimer = setTimeout(() => {
+    demoStep = (demoStep + 1) % demoSlideEls.length;
+    renderDemoSlide();
+    scheduleDemoAdvance();
+  }, DEMO_DURATIONS[demoStep] || 2400);
+}
+
+function renderDemoSlide() {
+  demoSlideEls.forEach((img, idx) => {
+    img.classList.toggle("is-active", idx === demoStep);
+  });
+  demoDotEls.forEach((dot, idx) => {
+    const active = idx === demoStep;
+    dot.classList.toggle("is-active", active);
+    dot.setAttribute("aria-selected", String(active));
+  });
+  demoStepCounter.textContent = `${demoStep + 1} / ${demoSlideEls.length}`;
+
+  const pauseIcon = demoPlayToggle.querySelector(".icon-pause");
+  const playIcon = demoPlayToggle.querySelector(".icon-play");
+  if (pauseIcon && playIcon) {
+    pauseIcon.hidden = demoUserPaused;
+    playIcon.hidden = !demoUserPaused;
+  }
+  demoPlayToggle.setAttribute("aria-pressed", String(demoUserPaused));
+  demoPlayToggle.setAttribute(
+    "aria-label",
+    demoUserPaused ? t("stage.play") : t("stage.pause")
+  );
+
+  if (currentView === "demo") {
+    stageCaption.textContent = t(getStageCaptionKey("demo"));
+  }
+}
+
 function renderStage() {
-  stageImage.src = getStageAsset(currentView);
+  const isDemo = currentView === "demo";
+  demoSlidesWrap.hidden = !isDemo;
+  demoControls.hidden = !isDemo;
+  stageImage.hidden = isDemo;
   stageFrame.classList.toggle("tray-mode", currentView === "tray");
-  stageCaption.textContent = t(getStageCaptionKey(currentView));
+
+  if (isDemo) {
+    renderDemoSlide();
+    scheduleDemoAdvance();
+  } else {
+    clearDemoTimer();
+    stageImage.src = getStageAsset(currentView);
+    stageCaption.textContent = t(getStageCaptionKey(currentView));
+  }
+
   document.querySelectorAll("[data-view]").forEach((btn) => {
     btn.setAttribute(
       "aria-selected",
@@ -289,6 +381,30 @@ document.querySelectorAll("[data-view]").forEach((btn) => {
     currentView = btn.getAttribute("data-view");
     renderStage();
   });
+});
+
+demoPlayToggle.addEventListener("click", () => {
+  demoUserPaused = !demoUserPaused;
+  renderDemoSlide();
+  scheduleDemoAdvance();
+});
+
+demoDotEls.forEach((dot) => {
+  dot.addEventListener("click", () => {
+    demoStep = Number(dot.getAttribute("data-step")) || 0;
+    renderDemoSlide();
+    scheduleDemoAdvance();
+  });
+});
+
+stageFrame.addEventListener("mouseenter", () => {
+  demoHovered = true;
+  clearDemoTimer();
+});
+
+stageFrame.addEventListener("mouseleave", () => {
+  demoHovered = false;
+  scheduleDemoAdvance();
 });
 
 document.querySelectorAll("[data-agent]").forEach((btn) => {

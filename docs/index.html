@@ -103,12 +103,71 @@
             </div>
 
             <div class="stage-frame" id="stageFrame">
+              <div class="demo-slides" id="demoSlides" aria-live="polite">
+                <img
+                  class="demo-slide is-active"
+                  src="./media/workbench-light.png"
+                  alt="Loyado workspace showing running local apps and live Vite logs"
+                />
+                <img
+                  class="demo-slide"
+                  src="./media/demo-select-docs.png"
+                  alt="Selecting a stopped Next.js project in Loyado"
+                  loading="lazy"
+                />
+                <img
+                  class="demo-slide"
+                  src="./media/demo-start-docs.png"
+                  alt="Starting Docs Portal with automatic port assignment and streaming logs"
+                  loading="lazy"
+                />
+                <img
+                  class="demo-slide"
+                  src="./media/agent-integration.png"
+                  alt="One-click MCP Server and Agent Skill integration in Loyado Preferences"
+                  loading="lazy"
+                />
+                <img
+                  class="demo-slide"
+                  src="./media/workbench-dark.png"
+                  alt="Loyado native dark appearance on macOS"
+                  loading="lazy"
+                />
+              </div>
               <img
                 id="stageImage"
-                src="./media/loyado-demo.gif"
+                src="./media/workbench-light.png"
                 alt="Loyado local web app manager preview"
+                hidden
               />
             </div>
+
+            <div class="demo-controls" id="demoControls">
+              <button
+                type="button"
+                class="demo-play-btn"
+                id="demoPlayToggle"
+                aria-label="Pause demo"
+                aria-pressed="false"
+              >
+                <svg class="icon-pause" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
+                  <rect x="2" y="1.5" width="2.8" height="9" rx="1" />
+                  <rect x="7.2" y="1.5" width="2.8" height="9" rx="1" />
+                </svg>
+                <svg class="icon-play" width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true" hidden>
+                  <path d="M2.8 1.6a.6.6 0 0 1 .9-.52l7 4.4a.6.6 0 0 1 0 1.04l-7 4.4a.6.6 0 0 1-.9-.52V1.6Z" />
+                </svg>
+              </button>
+              <div class="demo-dots" id="demoDots" role="tablist" aria-label="Demo steps">
+                <button type="button" class="demo-dot is-active" data-step="0" aria-label="Step 1" aria-selected="true"></button>
+                <button type="button" class="demo-dot" data-step="1" aria-label="Step 2" aria-selected="false"></button>
+                <button type="button" class="demo-dot" data-step="2" aria-label="Step 3" aria-selected="false"></button>
+                <button type="button" class="demo-dot" data-step="3" aria-label="Step 4" aria-selected="false"></button>
+                <button type="button" class="demo-dot" data-step="4" aria-label="Step 5" aria-selected="false"></button>
+              </div>
+              <span class="demo-step-counter mono" id="demoStepCounter">1 / 5</span>
+            </div>
+
             <p class="stage-caption" id="stageCaption" data-i18n="stage.captionDemo">
               Switch projects, launch services with streaming ANSI logs, and connect AI coding agents in one click.
             </p>

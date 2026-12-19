@@ -12,7 +12,7 @@ English | [简体中文](./README.zh-CN.md) | [Website](https://evanchoigo.githu
 
 It also ships with a built-in zero-dependency **MCP Server**, **CLI**, and **Agent Skill**, so your AI coding agents (Antigravity, Cursor, Claude Code, Codex) can register, launch, and debug local apps in a single sentence.
 
-![Loyado interactive workflow demo](./docs/media/loyado-demo.gif)
+![Loyado interactive workflow demo](./docs/media/loyado-demo.png)
 
 ---
 

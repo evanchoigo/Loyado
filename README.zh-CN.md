@@ -12,7 +12,7 @@
 
 应用内置零依赖 **MCP Server**、**CLI** 与标准化 **Agent Skill**，支持在 Antigravity、Cursor、Claude Code、Codex 等 AI Agent 中一句话零配置添加、启动并排查本地 Web 服务。
 
-![Loyado 交互流程演示](./docs/media/loyado-demo.gif)
+![Loyado 交互流程演示](./docs/media/loyado-demo.png)
 
 ---
 
