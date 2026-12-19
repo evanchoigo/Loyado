@@ -7,7 +7,7 @@ use crate::port_manager::{
     allocate_free_port, build_launch_command, detect_listening_port_for_pgid,
     extract_port_from_log_line, is_port_accepting,
 };
-use crate::shell_env::build_project_env;
+use crate::shell_env::{build_project_env, resolve_executable};
 use crate::storage::{load_stored_data, save_stored_data};
 use crate::tray::refresh_tray_menu;
 use chrono::Utc;
@@ -344,6 +344,7 @@ impl AppState {
         let launch = build_launch_command(&app, assigned_port);
         let mut env_map = build_project_env(Path::new(&app.cwd), &app.env);
         env_map.insert("PORT".to_string(), assigned_port.to_string());
+        let resolved_program = resolve_executable(&launch.program, &mut env_map);
 
         self.push_log(
             Some(app_handle),
@@ -356,7 +357,7 @@ impl AppState {
         )
         .await;
 
-        let mut cmd = Command::new(&launch.program);
+        let mut cmd = Command::new(&resolved_program);
         cmd.args(&launch.args)
             .current_dir(&app.cwd)
             .env_clear()
@@ -375,8 +376,15 @@ impl AppState {
         }
 
         let mut child = cmd.spawn().map_err(|e| {
-            let msg = format!("启动进程失败 ({}): {}", launch.program, e);
-            msg
+            if e.kind() == std::io::ErrorKind::NotFound {
+                format!(
+                    "未找到命令「{}」，请确认已安装且位于 PATH 中（当前 PATH: {}）",
+                    launch.program,
+                    env_map.get("PATH").map(String::as_str).unwrap_or("")
+                )
+            } else {
+                format!("启动进程失败 ({}): {}", launch.program, e)
+            }
         })?;
 
         let pid = child
